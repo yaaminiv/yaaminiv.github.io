@@ -413,6 +413,28 @@ echo "Start EnTAP annotation"
 
 Unsetting the python variables didn't work. I think there's an issue with the `EnTAP` installation itself, based on the error messages about EggNOG mapper. Since I didn't install the module, I put a ticket in with IS.
 
+### 206-11-04
+
+After some back and forth with Gretchen (aka standing her up a couple of times on Zoom), I have a solution. I installed `conda` separately, so my `.bashrc` file has a separate `conda init` section that called a conflicting `python` version. I followed the steps from Gretchen to solve this issue:
+
+1. Run `conda init --reverse` to remove the `conda init` section from the top of my `.bashrc` file
+2. Close the terminal window and open it again
+3. Run `module load entap` to load the `EnTAP` module
+4. Run `/apps/EnTAP/2.3.0/eggnog-mapper-2.1.12/emapper.py --version #Will return without error`
+5. Run `which python #Returns OS python: /usr/bin/python`
+
+All of these steps worked great! I then removed the code chunk to unset the `python` variables so I wouldn't counteract the fix I just implemented:
+
+```
+#Unset python variables again to avoid conflicts with EnTAP run
+unset PYTHONPATH
+unset PYTHONHOME
+
+echo "Start EnTAP annotation"
+```
+
+I then started my `EnTAP` job. It's chugging along!
+
 ### Going forward
 
 1. Annotate transcriptome with `EnTAP`
